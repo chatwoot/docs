@@ -104,8 +104,6 @@ description: "Comprehensive reference for supported features, message types, and
 
 This table covers attachments sent from Chatwoot to a contact.
 
-For files sent by a website visitor, use `enableFileUpload` in `window.chatwootSettings` to show or hide the attachment button in the live chat widget. See [Website widget feature toggles](https://www.chatwoot.com/hc/user-guide/articles/1677587234-how-to-send-additional-user-information-to-chatwoot-using-sdk#feature-toggles) for an example.
-
 <Note>
 The default maximum file size limit is 40MB.
 </Note>
@@ -134,6 +132,18 @@ The default maximum file size limit is 40MB.
 - **Image:** `png`, `jpeg`, `gif`, `bmp`, `webp`
 - **Document:** `pdf`, `doc`, `docx`, `xls`, `xlsx`, `ppt`, `pptx`, `zip`, `7z`, `rar`, `tar`, `xml`, `csv`, `json`, `rtf`, `txt`, `plain`, `.3gpp`, `x-7z-compressed`, `vnd.rar`, `x-tar`, `msword`
 </Note>
+
+## Website live chat uploads
+
+Set `enableFileUpload` in `window.chatwootSettings` before the website widget initializes. The setting controls whether visitors see the attachment button when the message field is empty.
+
+| `enableFileUpload` | Attachment button when the message field is empty |
+| ------------------ | ------------------------------------------------- |
+| `true`             | Shown, even if attachments are disabled in the Website inbox. |
+| `false`            | Hidden, even if attachments are enabled in the Website inbox. |
+| Omitted            | Follows the Website inbox's attachment setting. |
+
+If the button is missing while a visitor is typing, clear the message field before checking the settings. See [Website widget feature toggles](https://www.chatwoot.com/hc/user-guide/articles/1677587234-how-to-send-additional-user-information-to-chatwoot-using-sdk#feature-toggles) for an SDK example.
 
 ## Available features
 
