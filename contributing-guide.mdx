@@ -127,6 +127,19 @@ If you're working on specific integrations:
 - **[Line App Setup](/contributing-guide/line-channel-setup)**
 - **[Mobile App Development](/contributing-guide/mobile-app)**
 
+## Writing Rails logs
+
+Choose the level based on what happened and whether the operation could continue.
+
+- `debug` for details useful during local troubleshooting.
+- `info` for significant events during normal operation.
+- `warn` for an unexpected condition the application can handle. For example, `ContactIpLookupJob` can skip updating a contact's location if the IP lookup times out.
+- `error` when the operation fails, even if the caller catches the exception or returns a fallback. For example, use it when a contact inbox could not be saved.
+
+Rails defaults to `debug` in development and `info` in production. See [Rails logging variables](/self-hosted/configuration/environment-variables#rails-logging-variables) for the `LOG_LEVEL` override. [The logging-level cleanup](https://github.com/chatwoot/chatwoot/pull/4314) shows how these distinctions apply to existing code.
+
+Use sentence case for message text and match existing event prefixes when they help operators search for related entries. Production request logs already carry the request ID as a tag. Include relevant record IDs when they help diagnose an event, and leave credentials, request bodies, and customer message content out of log lines.
+
 ## Testing Your Contributions
 
 We use comprehensive testing to ensure code quality:
