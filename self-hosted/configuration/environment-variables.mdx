@@ -25,11 +25,15 @@ RAILS_ENV=production
 SECRET_KEY_BASE=replace_with_your_own_secret_string
 ```
 
-You can generate `SECRET_KEY_BASE` using `rake secret` command from the project root folder. If you dont have rails installed, use `head /dev/urandom | tr -dc A-Za-z0-9 | head -c 63 ; echo ''`.
+Generate `SECRET_KEY_BASE` with `bundle exec rails secret` from the Chatwoot folder, or run `openssl rand -hex 64` if you don't have Rails installed. Don't use the placeholder from `.env.example` or this page. Chatwoot logs a warning on startup if a placeholder is set.
 
 <Note>
 SECRET_KEY_BASE should be alphanumeric. Avoid special characters or symbols.
 </Note>
+
+<Warning>
+Set `SECRET_KEY_BASE` once and keep it. Changing it on an existing install invalidates everything signed with the old value, including super admin sessions, widget sessions, and image links saved in Help Center articles. If you do change it, you'll need to re-insert those images in the affected articles.
+</Warning>
 
 ## Database configuration
 
