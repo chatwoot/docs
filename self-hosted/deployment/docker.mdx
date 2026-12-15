@@ -48,6 +48,8 @@ wget -O docker-compose.yaml https://raw.githubusercontent.com/chatwoot/chatwoot/
 Tweak the `.env` and `docker-compose.yaml` according to your preferences. Refer to the available [environment variables](/self-hosted/configuration/environment-variables). You could also remove the dependant services like `Postgres`, `Redis` etc., in favor of managed services configured via environment variables.
 
 ```bash
+# generate a secret key, then copy it into SECRET_KEY_BASE in .env
+openssl rand -hex 64
 # update redis and postgres passwords
 nano .env
 # update docker-compose.yaml same postgres pass
