@@ -41,6 +41,13 @@ chatwoot conv 123 reply "Thanks, looking into it"
 chatwoot conv 123 reply "internal note" --private
 ```
 
+On email inboxes, `reply` emails everyone on the thread, like the dashboard. Use `--to`, `--cc` and `--bcc` to choose the recipients yourself. These flags replace the whole list, and `--to` is required with the other two.
+
+```bash
+chatwoot conv 123 reply "Thanks" --dry-run     # show who it would email, send nothing
+chatwoot conv 123 reply "Thanks" --to a@example.com --cc b@example.com,c@example.com
+```
+
 **Status:**
 
 ```bash
