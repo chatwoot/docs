@@ -33,7 +33,7 @@ Full API response, ready for `jq`:
 
 ```bash
 chatwoot convs -o json | jq '.data.payload[].id'
-chatwoot conv 123 -o json | jq '.assignee.name'
+chatwoot conv 123 -o json | jq '.meta.assignee.name'
 ```
 
 ### CSV
