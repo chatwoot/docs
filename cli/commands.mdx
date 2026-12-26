@@ -41,11 +41,16 @@ chatwoot conv 123 reply "Thanks, looking into it"
 chatwoot conv 123 reply "internal note" --private
 ```
 
-On email inboxes, `reply` emails everyone on the thread, like the dashboard. Use `--to`, `--cc` and `--bcc` to choose the recipients yourself. These flags replace the whole list, and `--to` is required with the other two.
+On email inboxes, `reply` in CLI 0.8.0 and later emails everyone on the thread. It takes the recipients from the latest email that has any. It skips private notes, forwards, and replies with empty recipient lists. Someone from an earlier CC can therefore get the reply, even when the recipient fields in the dashboard are blank.
+
+Use `--dry-run` to see who would get the reply. A new email can change the list before you send. To send to exactly the list you reviewed, pass it with `--to`, `--cc` and `--bcc`. These flags replace the whole list, and `--cc` and `--bcc` both need `--to`.
 
 ```bash
-chatwoot conv 123 reply "Thanks" --dry-run     # show who it would email, send nothing
-chatwoot conv 123 reply "Thanks" --to a@example.com --cc b@example.com,c@example.com
+# Preview the recipients from the thread
+chatwoot conv 123 reply "Thanks" --dry-run
+
+# Preview your own list. Remove --dry-run only when you're ready to send.
+chatwoot conv 123 reply "Thanks" --to a@example.com --cc b@example.com,c@example.com --dry-run
 ```
 
 **Status:**
