@@ -174,6 +174,25 @@ cwctl --help
 The above command requires root access to install `cwctl` to `/usr/local/bin`.
 </Note>
 
+## Security and firewall
+
+By default, Puma binds to port `3000` and Sidekiq's `sidekiq_alive` health check binds to `0.0.0.0:7433`. When serving Chatwoot behind Nginx with HTTPS on a domain, configure a host firewall (such as `ufw`) or cloud security group so internal application and health check ports are not exposed publicly.
+
+<Warning>
+Make sure your SSH port (`22/tcp`, or your custom SSH port) is allowed before enabling `ufw`, otherwise you can lose remote shell access to the VM.
+</Warning>
+
+```bash
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw allow 22/tcp
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+sudo ufw enable
+```
+
+On single-host VM deployments, also set `SIDEKIQ_ALIVE_HOST=127.0.0.1` in `.env` to restrict the Sidekiq health check server to localhost. See [Environment variables](/self-hosted/configuration/environment-variables#sidekiq-health-check) for details.
+
 ## Troubleshooting
 
 ### If precompile fails

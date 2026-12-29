@@ -198,6 +198,30 @@ LOG_LEVEL=
 LOG_SIZE= 1024
 ```
 
+## Server concurrency (Puma and Sidekiq)
+
+By default, Puma runs in single-process mode (`WEB_CONCURRENCY=0`) with `5` threads (`RAILS_MAX_THREADS=5`). On multi-core production servers, setting `WEB_CONCURRENCY` runs Puma in clustered mode with multiple worker processes so requests do not serialize behind Ruby's GVL. Total web concurrency is roughly `WEB_CONCURRENCY * RAILS_MAX_THREADS`, and each worker process increases RAM and database connection usage.
+
+```bash
+RAILS_MAX_THREADS=5
+# Number of Puma worker processes (defaults to 0 when unset).
+# A common starting point is the number of available CPU cores, sized to available RAM.
+WEB_CONCURRENCY=2
+# Number of Sidekiq background job threads (defaults to 10)
+SIDEKIQ_CONCURRENCY=10
+```
+
+See [Optimizing Configurations](/self-hosted/deployment/performance/optimizing-configurations) for Puma worker, Sidekiq, and PostgreSQL pool sizing details.
+
+## Sidekiq health check
+
+Sidekiq runs an HTTP health check server (`sidekiq_alive`) that listens on `0.0.0.0:7433` by default. On non-Kubernetes deployments or single-host Linux VMs, set `SIDEKIQ_ALIVE_HOST` to `127.0.0.1` to restrict the endpoint to localhost.
+
+```bash
+SIDEKIQ_ALIVE_HOST=127.0.0.1
+SIDEKIQ_ALIVE_PORT=7433
+```
+
 ## Configure FB Channel
 
 To use FB Channel, you have to create a Facebook app in the developer portal. You can find more details about creating FB channels [here](https://developers.facebook.com/docs/apps/#register)
