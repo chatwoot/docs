@@ -35,6 +35,12 @@ Client APIs are intended for building custom messaging experiences over Chatwoot
   - [Client API Demo](https://github.com/chatwoot/client-api-demo)
   - [Flutter SDK](https://github.com/chatwoot/chatwoot-flutter-sdk)
 
+### API inbox webhook verification
+
+Copy the webhook signing secret from the API inbox settings and use it to verify callbacks that Chatwoot sends to your application. This also applies to self-hosted installations with encryption at rest enabled. The separate HMAC token is used for [Client API identity validation](https://www.chatwoot.com/hc/user-guide/articles/1677587479-how-to-enable-identity-validation-in-chatwoot).
+
+See the [webhook verification guide](https://www.chatwoot.com/hc/user-guide/articles/1677693021-how-to-use-webhooks) for the signed headers and verification steps.
+
 ---
 
 ## Platform APIs
