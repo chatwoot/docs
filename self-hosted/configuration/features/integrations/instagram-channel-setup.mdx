@@ -90,58 +90,35 @@ So whenever you receive any message on Instagram, it will redirect to your Faceb
 
 ## Testing the Instagram channel
 
-Until the application is approved for production, Facebook wouldn't send the new messages on your instagram to Chatwoot.
-To test the changes until the app is approved for production. Follow the steps
+Before App Review, test the integration with accounts that have a role on your Meta app. See [Meta's guide to testing before App Review](https://developers.facebook.com/docs/business-management-apis/2tier-bm-solution/pre-app-review-development/).
 
-1. Create a Test app for your app.
+1. Create a test app. On your test Chatwoot installation, set `FB_APP_ID` and `FB_APP_SECRET` to the test app's credentials, set `IG_VERIFY_TOKEN`, and restart Chatwoot.
 
-![facebook_instagram_test](/self-hosted/images/instagram/facebook_instagram_test.png)
+   ![Create a test app](/self-hosted/images/instagram/facebook_instagram_test.png)
 
-2. Add the `Instagram Graph API` product via the Facebook app dashboard.
-![instagram_product](/self-hosted/images/instagram/instagram_product.png)
+2. Add the **Instagram Graph API** product in the test app dashboard.
 
-3. Go to the app settings and select "Webhooks". From there, choose Instagram and click on the "Subscribe to this object" button.
-![instagram_webhooks](/self-hosted/images/instagram/instagram_webhooks.png)
+   ![Add the Instagram Graph API product](/self-hosted/images/instagram/instagram_product.png)
 
-4. Provide the Callback URL as `{your_chatwoot_installation_url}/webhooks/instagram` and the Verify token as `IG_VERIFY_TOKEN` from your environment variable.
-![instagram_webhook_url](/self-hosted/images/instagram/instagram_webhook_url.png)
+3. Under **Webhooks**, choose **Instagram** and click **Subscribe to this object**.
 
-5. Open the test app and add extra product for the test app: Instagram Basic Display
+   ![Subscribe to Instagram webhooks](/self-hosted/images/instagram/instagram_webhooks.png)
 
-![instagram_basic_display](/self-hosted/images/instagram/instagram_basic_display.png)
+4. Set the callback URL to `{your_chatwoot_installation_url}/webhooks/instagram` and use the value of `IG_VERIFY_TOKEN` as the verify token.
 
-6. In the app settings, add the platform "Website" and give `Site URL` as your installation URL.
+   ![Configure the webhook callback URL](/self-hosted/images/instagram/instagram_webhook_url.png)
 
-![instagram_app_platform](/self-hosted/images/instagram/instagram_app_platform.png)
+5. In the app settings, add the platform "Website" and give `Site URL` as your installation URL.
 
-7. Head over to the Instagram Basic Display section and create a new app.
+   ![Set the website platform and site URL](/self-hosted/images/instagram/instagram_app_platform.png)
 
-![instagram_basic_display_settings](/self-hosted/images/instagram/instagram_basic_display_settings.png)
+6. In the test app's **App Roles** settings, invite the person who will test messaging as a **Tester**. Ask them to accept the invitation before testing. The Facebook account that connects the inbox also needs an app role and access to the Facebook Page linked to the Instagram professional account.
+7. Under **Webhooks**, open **Instagram** and subscribe to `message_reactions`, `messages`, and `messaging_seen`. Subscribe to the same fields on the production app when you configure it.
 
-8. Add Instagram Testers by clicking "Add or Remove Instagram Testers" button.
+   ![Select the Instagram webhook fields](/self-hosted/images/instagram/instagram_subscription.png)
 
-![instagram_testers](/self-hosted/images/instagram/instagram_testers.png)
-
-9. Make sure that you have selected the role `Instagram Tester` while creating a new tester.
-
-![instagram_tester_list](/self-hosted/images/instagram/instagram_tester_list.png)
-
-10. Click on Edit subscriptions under Webhook > Instagram and subscribe to the following,
-
-```
-message_reactions
-messages
-messaging_seen
-```
-
-![instagram_subscription](/self-hosted/images/instagram/instagram_subscription.png)
-
-<Note>
-You should do this step for both normal and test apps.
-</Note>
-
-1. Head over to Chatwoot and create a Messenger inbox. Please refer to this [guide](https://www.chatwoot.com/hc/user-guide/articles/1677829420-how-to-setup-an-instagram-channel) for more details on creating a Messenger inbox in Chatwoot.
-2. Send a message to the connected Instagram account from Instagram Testers, and it should appear in Chatwoot now
+8. [Create a Messenger inbox](https://www.chatwoot.com/hc/user-guide/articles/1677829420-how-to-setup-an-instagram-channel) on your test Chatwoot installation using Facebook Login.
+9. Have the tester send a direct message to the connected Instagram account. Confirm that it appears in the Chatwoot inbox, then reply from Chatwoot and confirm that the tester receives the reply in Instagram.
 
 ## Going into production.
 
