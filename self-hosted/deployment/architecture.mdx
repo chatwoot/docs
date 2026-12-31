@@ -19,6 +19,16 @@ Running Chatwoot in production requires the following set of services.
 
 ![architecture](/self-hosted/images/architecture.png)
 
+### What Redis does
+
+Chatwoot uses Redis for job queues, real-time updates, and application state that changes frequently. PostgreSQL stores records such as conversations, messages, and contacts.
+
+* **Background jobs.** The web server queues work such as email delivery in Redis. [Sidekiq workers](https://github.com/chatwoot/chatwoot/blob/develop/config/initializers/sidekiq.rb) pull jobs from the queue and run them.
+* **Real-time updates.** [Action Cable](https://github.com/chatwoot/chatwoot/blob/develop/config/cable.yml) uses Redis pub/sub to distribute updates to connected dashboards and widgets over WebSockets.
+* **Presence and assignment.** Chatwoot tracks [contact presence and agent availability](https://github.com/chatwoot/chatwoot/blob/develop/lib/online_status_tracker.rb) in Redis and keeps an ordered list of agents per inbox for [round-robin assignment](https://github.com/chatwoot/chatwoot/blob/develop/app/services/auto_assignment/inbox_round_robin_service.rb).
+
+See the [Redis key definitions](https://github.com/chatwoot/chatwoot/blob/develop/lib/redis/redis_keys.rb) for more examples and [Configure Redis](/self-hosted/configuration/environment-variables#configure-redis) for connection settings.
+
 ## Updating your Chatwoot installation
 
 A new version of Chatwoot is released around the first Monday of every month. We also release minor versions when there is a need for hotfixes or security updates.
