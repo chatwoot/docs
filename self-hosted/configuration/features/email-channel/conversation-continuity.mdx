@@ -42,12 +42,15 @@ To the user, it feels like replying to any normal email thread.
 Make sure the widget is configured to collect the user’s email early in the conversation.
 This is the key to linking email replies back to the same thread.
 
-#### 2. Email channel configuration
-Make sure email forwarding is enabled as per this guide: [Forwarding Emails to Chatwoot](./forwarding-emails-to-chatwoot).
+#### 2. Inbound email for live chat replies
+
+IMAP only fetches mail for the email inbox where you configured it. If you route live chat replies to an IMAP-connected mailbox, Chatwoot can create a separate conversation in that email inbox.
+
+To receive replies in the original live chat conversation on a self-hosted installation, set `MAILER_INBOUND_EMAIL_DOMAIN` to your inbound mail domain. Follow the [ingress provider guide](./ingress-providers) to route mail for that domain to Chatwoot's Rails Action Mailbox. Deliver replies to the full `reply+<conversation-uuid>@<your-domain.com>` address so Chatwoot can find the original conversation.
 
 #### 3. Mailer configuration
 Outbound emails should be properly configured so Chatwoot can notify the customer when the agent replies offline.
 
 <img src="https://user-images.githubusercontent.com/73185/109548415-a1ca5c00-7af2-11eb-9b1d-fd636cf5189c.png" height="300px" />
 
-After finishing the set up, the mail sent from Chatwoot will have a `replyto:` in the following format `reply+<random-hex>@<your-domain.com>` and reply to those would get appended to your conversation.
+To verify your setup, reply to a live chat notification from the customer's email client using its original `Reply-To` address. Confirm that the reply appears in the existing live chat conversation.
