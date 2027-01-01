@@ -112,13 +112,13 @@ Before App Review, test the integration with accounts that have a role on your M
 
    ![Set the website platform and site URL](/self-hosted/images/instagram/instagram_app_platform.png)
 
-6. In the test app's **App Roles** settings, invite the person who will test messaging as a **Tester**. Ask them to accept the invitation before testing. The Facebook account that connects the inbox also needs an app role and access to the Facebook Page linked to the Instagram professional account.
+6. In the test app's **App Roles** settings, invite the Instagram username that will send the test message as an **Instagram Tester**. Ask the tester to sign in with that Instagram account and accept the invitation in Instagram before testing. The Facebook account that connects the inbox also needs an app role and access to the Facebook Page linked to the Instagram professional account.
 7. Under **Webhooks**, open **Instagram** and subscribe to `message_reactions`, `messages`, and `messaging_seen`. Subscribe to the same fields on the production app when you configure it.
 
    ![Select the Instagram webhook fields](/self-hosted/images/instagram/instagram_subscription.png)
 
 8. [Create a Messenger inbox](https://www.chatwoot.com/hc/user-guide/articles/1677829420-how-to-setup-an-instagram-channel) on your test Chatwoot installation using Facebook Login.
-9. Have the tester send a direct message to the connected Instagram account. Confirm that it appears in the Chatwoot inbox, then reply from Chatwoot and confirm that the tester receives the reply in Instagram.
+9. From the Instagram account that accepted the invitation, send a direct message to the connected Instagram account. Confirm that it appears in the Chatwoot inbox, then reply from Chatwoot and confirm that the tester receives the reply in Instagram.
 
 ## Going into production.
 
