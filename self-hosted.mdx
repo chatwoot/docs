@@ -113,6 +113,16 @@ Ready to deploy Chatwoot? Choose your preferred deployment method:
   </Card>
 </CardGroup>
 
+## Verify Your Installation
+
+After deployment, use this checklist before connecting your live support channels.
+
+- [ ] **Open the dashboard.** Visit your public `FRONTEND_URL` over HTTPS, complete onboarding if prompted, and sign in as an administrator. Confirm the inbox list loads.
+- [ ] **Check the web app and worker.** Use your deployment platform to confirm that Rails and the Sidekiq worker are running. On Docker Compose, `docker compose ps` should show both `rails` and `sidekiq` running. On a Linux VM, see [Viewing Logs](/self-hosted/deployment/linux-vm#viewing-logs) if either service fails to start.
+- [ ] **Test a conversation.** Send a message to a test inbox from the customer side. Confirm it appears in the dashboard, then reply from the dashboard and confirm the customer receives it.
+- [ ] **Test email delivery if configured.** Invite an agent using an address you control. Confirm the invitation arrives and its link opens your public Chatwoot domain. Review [email configuration](/self-hosted/configuration/environment-variables#configure-emails) if delivery fails.
+- [ ] **Test attachment storage.** Upload an attachment in the test conversation, reload the dashboard, and open the attachment again. If it fails, check your [storage configuration](/self-hosted/configuration/environment-variables#configure-storage).
+
 ## Community and Support
 
 - **Documentation**: Comprehensive guides and API references
