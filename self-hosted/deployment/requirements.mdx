@@ -81,6 +81,21 @@ The server running PostgreSQL should have _at least_ 5-10 GB of storage availabl
 
 We highly recommend using the latest stable PostgreSQL versions as these were used for development and testing.
 
+#### PostgreSQL extension permissions
+
+When preparing a database you provisioned yourself, `db:chatwoot_prepare` can fail with `permission denied to create extension "pg_stat_statements"` if the extension has not been enabled in the Chatwoot database.
+
+1. Ask your database administrator to add `pg_stat_statements` to `shared_preload_libraries`, keeping any existing entries, and restart PostgreSQL if the setting changed. On managed PostgreSQL, use your provider's configuration and restart procedure.
+2. Have the administrator connect to the Chatwoot database (for example, `chatwoot_production`) and run:
+
+   ```sql
+   CREATE EXTENSION IF NOT EXISTS pg_stat_statements;
+   ```
+
+3. Rerun `db:chatwoot_prepare` with the usual Chatwoot database role. It can use the installed extension without PostgreSQL superuser privileges.
+
+For details on preloading the module and enabling it per database, see the [PostgreSQL documentation for `pg_stat_statements`](https://www.postgresql.org/docs/current/pgstatstatements.html).
+
 ### Redis 
 
 Redis stores the background task queue and various chatwoot configurations cached. The storage requirements for Redis are minimal, You can start with 100MB and scale up as required.
