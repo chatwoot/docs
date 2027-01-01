@@ -35,6 +35,36 @@ Client APIs are intended for building custom messaging experiences over Chatwoot
   - [Client API Demo](https://github.com/chatwoot/client-api-demo)
   - [Flutter SDK](https://github.com/chatwoot/chatwoot-flutter-sdk)
 
+### Reply to an interactive message
+
+To submit a visitor's answer from a custom chat interface, send a `PATCH` request with `Content-Type: application/json` to the interactive message's endpoint:
+
+```http
+PATCH /public/api/v1/inboxes/{inbox_identifier}/contacts/{contact_identifier}/conversations/{conversation_id}/messages/{message_id}
+```
+
+Use the conversation's display ID and the ID of the message that asks for input. If the inbox enforces identity validation, include the `identifier_hash` query parameter.
+
+For a selection message (`input_select`), send the selected option from the message's `content_attributes.items` as an entry in the `submitted_values` array:
+
+```json
+{
+  "submitted_values": [{ "title": "Billing", "value": "billing" }]
+}
+```
+
+For a satisfaction survey (`input_csat`), send `submitted_values` as an object with a `csat_survey_response` key:
+
+```json
+{
+  "submitted_values": {
+    "csat_survey_response": { "rating": 5, "feedback_message": "Great service!" }
+  }
+}
+```
+
+The response includes the saved answer in `content_attributes.submitted_values`. A message that does not accept contact input returns `404`, and an expired satisfaction survey returns `422`.
+
 ---
 
 ## Platform APIs
